@@ -14,11 +14,27 @@ import {
   Shield,
   ChevronLeft,
   ChevronRight,
+  BarChart3,
+  Activity,
+  Stethoscope,
+  PieChart,
+  FilePlus,
+  UserCheck,
 } from 'lucide-react';
 import LogoGramb from '@/assets/logo-gramb.svg';
 
 const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { path: '/indicadores', label: 'Indicadores (CU01)', icon: BarChart3 },
+  { path: '/envio-agenda', label: 'Envio de Agenda (CU02)', icon: Upload },
+  { path: '/comparacao-regional', label: 'Comparação Regional (CU03)', icon: Users },
+  { path: '/evolucao-fila', label: 'Evolução da Fila (CU04)', icon: Activity },
+  { path: '/conferencia-agenda', label: 'Conferência de Agenda (CU05)', icon: CheckCircle2 },
+  { path: '/diagnostico', label: 'Diagnóstico (CU06)', icon: Stethoscope },
+  { path: '/cotas', label: 'Cotas (CU07)', icon: PieChart },
+  { path: '/solicitacao', label: 'Solicitação (CU08)', icon: FilePlus },
+  { path: '/avaliacao', label: 'Avaliação (CU09)', icon: UserCheck },
+  { path: '/agendamento', label: 'Agendamento (CU10)', icon: Calendar },
   { path: '/agendamentos', label: 'Agendamentos (CU11)', icon: Calendar },
   { path: '/desfecho', label: 'Desfecho (CU12)', icon: CheckCircle2 },
   { path: '/ofertas', label: 'Ofertas (CU13)', icon: FileText },

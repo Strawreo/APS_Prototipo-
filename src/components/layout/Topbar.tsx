@@ -5,12 +5,22 @@ import { Shield, Menu, LogOut, Calendar, ChevronRight } from 'lucide-react';
 
 const BREADCRUMBS: Record<string, string> = {
   '/dashboard': 'Dashboard',
-  '/ofertas': 'Gestão da Oferta',
-  '/agendamentos': 'Regulação de Agendamentos',
-  '/desfecho': 'Desfechos de Atendimento',
-  '/pendencias': 'Gestão de Pendências',
-  '/importacao': 'Importação de Dados',
-  '/historico-importacoes': 'Histórico de Importações',
+  '/indicadores': 'Painel de Indicadores (CU01)',
+  '/envio-agenda': 'Envio de Agenda (CU02)',
+  '/comparacao-regional': 'Comparação Regional (CU03)',
+  '/evolucao-fila': 'Evolução da Fila (CU04)',
+  '/conferencia-agenda': 'Conferência de Agenda (CU05)',
+  '/diagnostico': 'Diagnóstico Assistencial (CU06)',
+  '/cotas': 'Distribuição de Cotas (CU07)',
+  '/solicitacao': 'Registro de Solicitação (CU08)',
+  '/avaliacao': 'Avaliação de Solicitação (CU09)',
+  '/agendamento': 'Agendamento de Vaga (CU10)',
+  '/agendamentos': 'Regulação de Agendamentos (CU11)',
+  '/desfecho': 'Desfechos de Atendimento (CU12)',
+  '/ofertas': 'Gestão da Oferta (CU13)',
+  '/pendencias': 'Gestão de Pendências (CU14)',
+  '/importacao': 'Importação de Dados (CU15)',
+  '/historico-importacoes': 'Histórico de Importações (CU16)',
 };
 
 export function Topbar() {

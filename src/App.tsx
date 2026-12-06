@@ -2,7 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { LayoutProvider } from '@/contexts/LayoutContext';
 import Login from '@/pages/Login';
-import Dashboard from '@/pages/Dashboard';
+import DashboardLayout from '@/components/layout/DashboardLayout';
+import DashboardView from '@/pages/DashboardView';
 import CU11Desmarcar from '@/pages/CU11Desmarcar';
 import CU12Desfecho from '@/pages/CU12Desfecho';
 import CU13Ofertas from '@/pages/CU13Ofertas';
@@ -27,12 +28,12 @@ function App() {
             <Route
               element={
                 <ProtectedRoute>
-                  <Dashboard />
+                  <DashboardLayout />
                 </ProtectedRoute>
               }
             >
               <Route index element={<Navigate to="/dashboard" replace />} />
-              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="dashboard" element={<DashboardView />} />
               <Route path="agendamentos" element={<CU11Desmarcar />} />
               <Route path="desfecho" element={<CU12Desfecho />} />
               <Route path="ofertas" element={<CU13Ofertas />} />

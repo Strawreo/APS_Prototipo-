@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Sidebar, Navbar } from '@/components/layout/Sidebar';
+import { useLayout } from '@/contexts/LayoutContext';
 import { Badge } from '@/components/ui/Badge';
 import { Loader } from '@/components/ui/Loader';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLayout } from '@/contexts/LayoutContext';
 import { useImportacoes } from '@/hooks/useAgendamentos';
 import { Upload, FileText, CheckCircle2 } from 'lucide-react';
 
@@ -42,21 +41,19 @@ export default function CU15Importacao() {
   };
 
   return (
-    <div className="min-h-screen bg-blue-50">
-      <Navbar />
+    <div className="min-h-screen bg-slate-50">
       <div className="flex">
-        <Sidebar />
         <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-blue-900">CU15 — Importar Dados Demonstrativos</h1>
             <p className="text-blue-600">Responsável pela carga de dados — prévia não persiste, publicação atômica com versão única</p>
           </div>
 
-          <div className="bg-white border border-blue-100 rounded-xl shadow-sm p-6">
-            <div className="border-2 border-dashed border-blue-200 rounded-xl p-8 text-center hover:border-blue-400 transition-colors">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+            <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors">
               <label className="block cursor-pointer">
                 <Upload className="h-10 w-10 text-blue-600 mb-3" />
-                <p className="text-sm font-semibold text-blue-900">Selecionar arquivo (CSV / XLSX)</p>
+                <p className="text-sm font-semibold text-slate-900">Selecionar arquivo (CSV / XLSX)</p>
                 <input type="file" accept=".csv,.xlsx" onChange={handleFile} className="hidden" />
                 {file && (
                   <p className="text-xs text-blue-600 mt-2">{file.name} ({Math.round(file.size / 1024)} KB)</p>
@@ -93,12 +90,12 @@ export default function CU15Importacao() {
                 <select
                   value={resolucao}
                   onChange={(e) => setResolucao(e.target.value as any)}
-                  className="block w-full px-3.5 py-3 text-sm text-slate-900 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all disabled:bg-slate-50 disabled:opacity-50 bg-white cursor-pointer appearance-none"
+                  className="block w-full px-3.5 py-3 text-sm text-slate-900 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all disabled:bg-slate-50 disabled:opacity-50 bg-white cursor-pointer appearance-none"
                 >
                   <option value="substituir">Substituir versão existente</option>
                   <option value="manter">Manter versão anterior</option>
                 </select>
-                <button onClick={onImportar} disabled={loading} className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:pointer-events-none shadow-sm hover:shadow-md">
+                <button onClick={onImportar} disabled={loading} className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:pointer-events-none shadow-sm hover:shadow-md">
                   {loading ? <Loader className="h-4 w-4" /> : 'Publicar Versão Completa'}
                 </button>
                 <button type="button" onClick={() => { setFile(null); setPrevio(null); }} className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-blue-200 rounded-lg hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:pointer-events-none">

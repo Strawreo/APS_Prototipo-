@@ -9,6 +9,7 @@ import { Modal } from '@/components/ui/Modal';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { useOfertas } from '@/hooks/useAgendamentos';
 import { Plus } from 'lucide-react';
 
@@ -24,6 +25,7 @@ const OFERTAS_MOCK = [
 
 export default function CU13Ofertas() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { data, loading, carregar, registrar } = useOfertas();
   const [modalOpen, setModalOpen] = useState(false);
   const [toast, setToast] = useState<{ open: boolean; sucesso: boolean; acao: string; entidade: string; id: string } | null>(null);
@@ -54,7 +56,7 @@ export default function CU13Ofertas() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="text-2xl font-bold text-blue-900">CU13 — Registrar Oferta de Vagas</h1>

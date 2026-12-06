@@ -7,6 +7,7 @@ import { Modal } from '@/components/ui/Modal';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { useAgendamentos } from '@/hooks/useAgendamentos';
 import { Clock, Trash2, CheckCircle2 } from 'lucide-react';
 
@@ -18,6 +19,7 @@ const AGENDAMENTOS_MOCK = [
 
 export default function CU11Desmarcar() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { data, loading, carregar, desmarcar } = useAgendamentos();
   const [modalOpen, setModalOpen] = useState(false);
   const [sel, setSel] = useState<any>(null);
@@ -51,7 +53,7 @@ export default function CU11Desmarcar() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="text-2xl font-bold text-blue-900">CU11 — Desmarcar Atendimento</h1>

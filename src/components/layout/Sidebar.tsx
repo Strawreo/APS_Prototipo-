@@ -1,6 +1,20 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { LayoutDashboard, Calendar, FileText, Users, Upload, CheckCircle2, AlertCircle, Save, Trash2, Shield } from 'lucide-react';
+import { useLayout } from '@/contexts/LayoutContext';
+import {
+  LayoutDashboard,
+  Calendar,
+  FileText,
+  Users,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  Save,
+  Trash2,
+  Shield,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import LogoGramb from '@/assets/logo-gramb.svg';
 
 const NAV_ITEMS = [
@@ -15,58 +29,110 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   const { usuario, logout } = useAuth();
+  const { isCollapsed, toggleSidebar } = useLayout();
+  const location = useLocation();
+
   if (!usuario) return null;
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 w-64 bg-blue-900 text-white border-r border-blue-800">
-      <div className="flex items-center justify-between h-16 px-6 border-b border-blue-800">
-        <div className="flex items-center gap-3">
-          <img src={LogoGramb} alt="GRAMB" className="h-8 w-auto" />
-          <span className="text-lg font-bold tracking-tight">GRAMB</span>
+    <>
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 bg-blue-900 text-white border-r border-blue-800 transition-all duration-300 ${
+          isCollapsed ? 'w-16' : 'w-64'
+        }`}
+      >
+        <div className="flex items-center justify-between h-16 px-4 border-b border-blue-800">
+          <div className="flex items-center gap-2">
+            <img src={LogoGramb} alt="GRAMB" className="h-6 w-auto" />
+            {!isCollapsed && (
+              <span className="text-lg font-bold tracking-tight">GRAMB</span>
+            )}
+          </div>
+          <button
+            onClick={toggleSidebar}
+            className="text-blue-300 hover:text-white transition-colors p-2 rounded-md hover:bg-blue-800"
+            title={isCollapsed ? 'Expansão' : 'Colapsar'}
+          >
+            {isCollapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <ChevronLeft className="h-4 w-4" />
+            )}
+          </button>
         </div>
-        <button onClick={logout} className="text-blue-300 hover:text-white transition-colors">
-          <Shield className="h-5 w-5" />
-        </button>
-      </div>
-      <nav className="px-4 py-6 space-y-1">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-300 hover:bg-blue-800 hover:text-white transition-colors"
+        <nav className="px-2 py-6 space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'bg-blue-800 text-white'
+                    : 'text-blue-300 hover:bg-blue-800 hover:text-white'
+                }`}
+                title={isCollapsed ? item.label : undefined}
+              >
+                <Icon className={`h-5 w-5 ${isActive ? 'text-blue-200' : 'text-blue-400'}`} />
+                {!isCollapsed && item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        {!isCollapsed && (
+          <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-blue-800 bg-blue-900/50 backdrop-blur-sm">
+            <div className="text-xs text-blue-400 mb-2 uppercase tracking-wider">
+              {usuario.papel}
+            </div>
+            <div className="text-xs text-blue-400 mb-4">Recorte: {usuario.recorte}</div>
+            <button
+              onClick={logout}
+              className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl transition-colors"
             >
-              <Icon className="h-5 w-5" />
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
-      <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-blue-800 bg-blue-900/50 backdrop-blur-sm">
-        <div className="text-xs text-blue-400 mb-2 uppercase tracking-wider">{usuario.papel}</div>
-        <div className="text-xs text-blue-400 mb-4">Recorte: {usuario.recorte}</div>
-        <button onClick={logout} className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl transition-colors">
-          <Trash2 className="h-4 w-4" /> Sair
-        </button>
-      </div>
-    </aside>
+              <Trash2 className="h-4 w-4" /> Sair
+            </button>
+          </div>
+        )}
+      </aside>
+
+      {/* Overlay para mobile quando sidebar estiver expandido */}
+      {isCollapsed ? null : (
+        <div
+          className="fixed inset-0 z-30 bg-black/20 md:hidden"
+          onClick={toggleSidebar}
+        />
+      )}
+    </>
   );
 }
 
 export function Navbar() {
   const { usuario } = useAuth();
+  const { toggleSidebar } = useLayout();
   if (!usuario) return null;
   return (
     <header className="h-16 border-b border-blue-100 bg-white flex items-center justify-between px-6 shadow-sm">
-      <div className="flex items-center gap-4">
-        <span className="text-sm font-semibold text-blue-900">Sistema de Gestão da Oferta e Regulação Ambulatorial</span>
+      <div className="flex items-center gap-3">
+        <button
+          onClick={toggleSidebar}
+          className="md:hidden text-blue-600 hover:text-blue-700"
+          title="Menu"
+        >
+          <Shield className="h-5 w-5" />
+        </button>
+        <span className="text-sm font-semibold text-blue-900 hidden md:block">
+          Sistema de Gestão da Oferta e Regulação Ambulatorial
+        </span>
       </div>
       <div className="flex items-center gap-6">
         <div className="hidden md:flex items-center gap-3 text-xs text-gray-500">
           <Shield className="h-3 w-3 text-blue-500" />
           <span className="font-medium text-gray-700">{usuario.nome}</span>
-          <span className="px-1 py-0.5 bg-blue-100 text-blue-600 rounded text-[10px] font-semibold">{usuario.recorte}</span>
+          <span className="px-1 py-0.5 bg-blue-100 text-blue-600 rounded text-[10px] font-semibold">
+            {usuario.recorte}
+          </span>
         </div>
       </div>
     </header>

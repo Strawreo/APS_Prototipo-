@@ -4,11 +4,13 @@ import { Badge } from '@/components/ui/Badge';
 import { Loader } from '@/components/ui/Loader';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { useImportacoes } from '@/hooks/useAgendamentos';
 import { Upload, FileText, CheckCircle2 } from 'lucide-react';
 
 export default function CU15Importacao() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { loading, error, importar, carregar } = useImportacoes();
   const [file, setFile] = useState<File | null>(null);
   const [resolucao, setResolucao] = useState<'substituir' | 'manter'>('substituir');
@@ -44,7 +46,7 @@ export default function CU15Importacao() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-blue-900">CU15 — Importar Dados Demonstrativos</h1>
             <p className="text-blue-600">Responsável pela carga de dados — prévia não persiste, publicação atômica com versão única</p>

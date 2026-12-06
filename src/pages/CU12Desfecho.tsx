@@ -9,6 +9,7 @@ import { Modal } from '@/components/ui/Modal';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { useDesfechos } from '@/hooks/useAgendamentos';
 import { CheckCircle2, ClipboardList } from 'lucide-react';
 
@@ -25,6 +26,7 @@ const AGENDAMENTOS = [
 
 export default function CU12Desfecho() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { data, loading, registrar } = useDesfechos();
   const [toast, setToast] = useState<{ open: boolean; sucesso: boolean; acao: string; entidade: string; id: string } | null>(null);
 
@@ -51,7 +53,7 @@ export default function CU12Desfecho() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-blue-900">CU12 — Registrar e Corrigir Desfecho</h1>
             <p className="text-blue-600">Operador da Unidade Executante — único desfecho vigente, histórico preservado em correções</p>

@@ -9,6 +9,7 @@ import { Modal } from '@/components/ui/Modal';
 import { AuditToast } from '@/components/ui/AuditToast';
 import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { usePendencias } from '@/hooks/useAgendamentos';
 import { AlertCircle } from 'lucide-react';
 
@@ -26,6 +27,7 @@ const PENDENCIAS_MOCK = [
 
 export default function CU14Pendencias() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { data, loading, carregar, abrir, concluir } = usePendencias();
   const [modalOpen, setModalOpen] = useState(false);
   const [toast, setToast] = useState<{ open: boolean; sucesso: boolean; acao: string; entidade: string; id: string } | null>(null);
@@ -66,7 +68,7 @@ export default function CU14Pendencias() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="text-2xl font-bold text-blue-900">CU14 — Revisar Pendências da Fila de Espera</h1>

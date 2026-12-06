@@ -4,11 +4,13 @@ import { Tabela } from '@/components/ui/Tabela';
 import { Badge } from '@/components/ui/Badge';
 import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { useImportacoes } from '@/hooks/useAgendamentos';
 import { Save, Clock } from 'lucide-react';
 
 export default function CU16Historico() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   const { data, loading, error, carregar } = useImportacoes();
   const [inicio, setInicio] = useState('');
   const [fim, setFim] = useState('');
@@ -20,7 +22,7 @@ export default function CU16Historico() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-blue-900">CU16 — Consultar Histórico de Importações</h1>
             <p className="text-blue-600">Leitura da CargaDados, filtro por recorte — não altera a versão ativa</p>

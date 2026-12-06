@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { LayoutProvider } from '@/contexts/LayoutContext';
 import Login from '@/pages/Login';
 import Dashboard from '@/pages/Dashboard';
 import CU11Desmarcar from '@/pages/CU11Desmarcar';
@@ -19,28 +20,30 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="agendamentos" element={<CU11Desmarcar />} />
-            <Route path="desfecho" element={<CU12Desfecho />} />
-            <Route path="ofertas" element={<CU13Ofertas />} />
-            <Route path="pendencias" element={<CU14Pendencias />} />
-            <Route path="importacao" element={<CU15Importacao />} />
-            <Route path="historico-importacoes" element={<CU16Historico />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </BrowserRouter>
+      <LayoutProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Navigate to="/dashboard" replace />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="agendamentos" element={<CU11Desmarcar />} />
+              <Route path="desfecho" element={<CU12Desfecho />} />
+              <Route path="ofertas" element={<CU13Ofertas />} />
+              <Route path="pendencias" element={<CU14Pendencias />} />
+              <Route path="importacao" element={<CU15Importacao />} />
+              <Route path="historico-importacoes" element={<CU16Historico />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </LayoutProvider>
     </AuthProvider>
   );
 }

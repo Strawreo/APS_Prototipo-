@@ -1,4 +1,5 @@
 import { useAuth } from '@/contexts/AuthContext';
+import { useLayout } from '@/contexts/LayoutContext';
 import { Sidebar, Navbar } from '@/components/layout/Sidebar';
 import { Calendar, CheckCircle2, FileText, AlertCircle, Upload, Save } from 'lucide-react';
 
@@ -18,6 +19,7 @@ const QUICK_ACTIONS = [
 
 export default function Dashboard() {
   const { usuario } = useAuth();
+  const { isCollapsed } = useLayout();
   if (!usuario) return null;
 
   return (
@@ -25,7 +27,7 @@ export default function Dashboard() {
       <Navbar />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:p-8">
+        <main className={`flex-1 p-6 md:p-8 transition-all duration-300 ${isCollapsed ? 'ml-16' : 'ml-64'}`}>
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-2xl font-bold text-blue-900">Dashboard</h1>

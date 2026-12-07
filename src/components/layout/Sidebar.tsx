@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Save,
-  Trash2,
   Shield,
   ChevronLeft,
   ChevronRight,
@@ -44,7 +43,7 @@ const NAV_ITEMS = [
 ];
 
 export function Sidebar() {
-  const { usuario, logout } = useAuth();
+  const { usuario } = useAuth();
   const { isCollapsed, toggleSidebar } = useLayout();
   const location = useLocation();
 
@@ -53,11 +52,11 @@ export function Sidebar() {
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 bg-blue-900 text-white border-r border-blue-800 transition-all duration-300 ${
+        className={`flex flex-col fixed inset-y-0 left-0 z-40 bg-blue-900 text-white border-r border-blue-800 transition-all duration-300 ${
           isCollapsed ? 'w-16' : 'w-64'
         }`}
       >
-        <div className="flex items-center justify-between h-16 px-4 border-b border-blue-800">
+        <div className="flex items-center justify-between h-16 px-4 border-b border-blue-800 flex-shrink-0">
           <div className="flex items-center gap-2">
             <img src={LogoGramb} alt="GRAMB" className="h-6 w-auto" />
             {!isCollapsed && (
@@ -76,7 +75,7 @@ export function Sidebar() {
             )}
           </button>
         </div>
-        <nav className="px-2 py-6 space-y-1">
+        <nav className="px-2 py-6 space-y-1 flex-1 min-h-0 overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -97,20 +96,6 @@ export function Sidebar() {
             );
           })}
         </nav>
-        {!isCollapsed && (
-          <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-blue-800 bg-blue-900/50 backdrop-blur-sm">
-            <div className="text-xs text-blue-400 mb-2 uppercase tracking-wider">
-              {usuario.papel}
-            </div>
-            <div className="text-xs text-blue-400 mb-4">Recorte: {usuario.recorte}</div>
-            <button
-              onClick={logout}
-              className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl transition-colors"
-            >
-              <Trash2 className="h-4 w-4" /> Sair
-            </button>
-          </div>
-        )}
       </aside>
 
       {/* Overlay para mobile quando sidebar estiver expandido */}
